@@ -37,4 +37,4 @@ Hero (Главный экран): краткое позиционировани�
 (https://github.com/SavageTigerslayrPerfectedFlurryofBlades/SavageTigerslayerPerfectedFlurryofBlades.git)
 
 
-Откройте файл indexer.html в любом современном браузере.
+Откройте файл MySite.html в любом современном браузере.
