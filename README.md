@@ -4,7 +4,7 @@
 
 🌐 Демо (опубликованный сайт)
 
-Открыть сайт-портфолио: https://SavageTigerslayerPerfectedFlurryofBlades.github.io
+Открыть сайт-портфолио: (https://savagetigerslayrperfectedflurryofblades.github.io/SavageTigerslayerPerfectedFlurryofBlades/)
 
 (Замените <ваш-логин> на ваш реальный логин на GitHub)
 
