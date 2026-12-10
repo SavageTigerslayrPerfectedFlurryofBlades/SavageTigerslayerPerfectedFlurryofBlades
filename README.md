@@ -2,6 +2,12 @@
 
 Персональный одностраничный сайт-портфолио начинающего Backend/Fullstack разработчика, созданный с использованием HTML, Tailwind CSS, JavaScript и ИИ-инструментов в рамках учебного практикума.
 
+🌐 Демо (опубликованный сайт)
+
+Открыть сайт-портфолио: https://SavageTigerslayerPerfectedFlurryofBlades.github.io
+
+(Замените <ваш-логин> на ваш реальный логин на GitHub)
+
 О проекте
 
 Сайт предназначен для презентации профессиональных компетенций, стека технологий и учебных проектов при поиске стажировки или позиции Junior Backend Developer (Python / C# / PostgreSQL).
@@ -27,14 +33,3 @@ Hero (Главный экран): краткое позиционировани�
 Иконки и типографика: Lucide Icons, Google Fonts (Inter, JetBrains Mono)
 
 Хостинг: GitHub Pages (HTTPS)
-
-Локальный запуск
-
-Проект не требует сборки или установки зависимостей:
-
-Клонируйте репозиторий:
-
-(https://github.com/SavageTigerslayrPerfectedFlurryofBlades/SavageTigerslayerPerfectedFlurryofBlades.git)
-
-
-Откройте файл MySite.html в любом современном браузере.
