@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Тамирлан Каппасов — Junior Backend Developer</title>
+  <!-- Подключение Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Шрифты Inter и JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <!-- Иконки Lucide -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    // Инициализация темы до рендера страницы, чтобы избежать мерцания
+    (function () {
+      const savedTheme = localStorage.getItem('portfolio_theme');
+      if (savedTheme === 'light') {
+        document.documentElement.classList.remove('dark');
+      } else {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            graphite: {
+              900: '#12151c',
+              950: '#0b0d12',
+            },
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-graphite-950 dark:text-slate-200 font-sans antialiased selection:bg-teal-500/30 selection:text-teal-900 dark:selection:text-teal-200 overflow-x-hidden transition-colors duration-300">
+  <!-- Навигационная панель -->
+  <header class="fixed top-0 inset-x-0 z-50 bg-white/90 dark:bg-graphite-950/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800/80 transition-colors duration-300">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <a href="#hero" class="flex items-center gap-2 sm:gap-2.5 group min-w-0 shrink">
+        <div class="w-8 h-8 sm:w-9 sm:h-9 shrink-0 rounded-lg bg-gradient-to-br from-blue-600 to-teal-500 flex items-center justify-center text-white font-mono font-bold text-xs sm:text-sm shadow-lg shadow-teal-500/15 group-hover:scale-105 transition-transform duration-200">
+          TK
+        </div>
+        <span class="font-semibold text-slate-900 dark:text-white text-sm sm:text-base tracking-tight whitespace-nowrap truncate group-hover:text-teal-600 dark:group-hover:text-teal-400 transition-colors">
+          Тамирлан Каппасов
+        </span>
+      </a>
+
+      <!-- Десктопное меню -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600 dark:text-slate-400">
+        <a href="#about" class="hover:text-teal-600 dark:hover:text-teal-400 transition-colors">Обо мне</a>
+        <a href="#skills" class="hover:text-teal-600 dark:hover:text-teal-400 transition-colors">Навыки</a>
+        <a href="#projects" class="hover:text-teal-600 dark:hover:text-teal-400 transition-colors">Проекты</a>
+        <a href="#contacts" class="hover:text-teal-600 dark:hover:text-teal-400 transition-colors">Контакты</a>
+      </nav>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <!-- Переключатель светлой и тёмной темы -->
+        <button id="themeToggleBtn" type="button" aria-label="Переключить тему оформления" title="Сменить тему" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:text-teal-600 dark:hover:text-teal-400 hover:border-teal-500/40 transition-all duration-200 active:scale-95">
+          <i id="themeIconSun" data-lucide="sun" class="w-5 h-5 hidden dark:block"></i>
+          <i id="themeIconMoon" data-lucide="moon" class="w-5 h-5 block dark:hidden"></i>
+        </button>
+
+        <div class="hidden md:block">
+          <a href="#contacts" class="px-4 py-2 rounded-lg bg-blue-600/10 dark:bg-blue-600/15 text-blue-600 dark:text-blue-400 border border-blue-500/30 hover:bg-blue-600 hover:text-white dark:hover:text-white text-sm font-medium transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md hover:shadow-blue-600/20">
+            Написать мне
+          </a>
+        </div>
+
+        <!-- Кнопка мобильного меню (бургер) -->
+        <button id="mobileMenuBtn" type="button" aria-label="Открыть меню" aria-expanded="false" class="md:hidden shrink-0 p-2 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:text-teal-600 dark:hover:text-teal-400 hover:border-slate-300 dark:hover:border-slate-700 transition-colors">
+          <i id="menuIconOpen" data-lucide="menu" class="w-5 h-5"></i>
+          <i id="menuIconClose" data-lucide="x" class="w-5 h-5 hidden"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Выпадающее мобильное меню -->
+    <div id="mobileMenu" class="md:hidden overflow-hidden max-h-0 opacity-0 transition-all duration-300 ease-in-out bg-white/95 dark:bg-graphite-950/95 border-b border-slate-200 dark:border-slate-800/80">
+      <nav class="px-4 py-4 flex flex-col gap-2 text-sm font-medium text-slate-700 dark:text-slate-300">
+        <a href="#about" class="mobile-nav-link px-3 py-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-900 hover:text-teal-600 dark:hover:text-teal-400 transition-colors">Обо мне</a>
+        <a href="#skills" class="mobile-nav-link px-3 py-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-900 hover:text-teal-600 dark:hover:text-teal-400 transition-colors">Навыки</a>
+        <a href="#projects" class="mobile-nav-link px-3 py-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-900 hover:text-teal-600 dark:hover:text-teal-400 transition-colors">Проекты</a>
+        <a href="#contacts" class="mobile-nav-link px-3 py-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-900 hover:text-teal-600 dark:hover:text-teal-400 transition-colors">Контакты</a>
+        <a href="#contacts" class="mobile-nav-link mt-2 px-4 py-2.5 rounded-lg bg-gradient-to-r from-blue-600 to-teal-600 text-white text-center font-semibold shadow-md shadow-blue-600/15">
+          Написать мне
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. Главный экран (Hero) -->
+    <section id="hero" class="relative pt-28 pb-20 sm:pt-36 sm:pb-28 overflow-hidden">
+      <!-- Декоративная фоновая сетка и свечение -->
+      <div class="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-blue-200/40 via-slate-50 to-slate-50 dark:from-blue-900/20 dark:via-graphite-950 dark:to-graphite-950 transition-colors duration-300"></div>
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-7 min-w-0">
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-teal-500/10 border border-teal-500/25 text-teal-700 dark:text-teal-400 font-mono text-xs mb-6">
+              <span class="w-2 h-2 rounded-full bg-teal-500 dark:bg-teal-400 animate-pulse"></span>
+              Открыт к стажировкам и Junior-позициям
+            </div>
+
+            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 dark:text-white tracking-tight leading-tight mb-4">
+              Тамирлан Каппасов
+            </h1>
+
+            <p class="font-mono text-base sm:text-xl text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-teal-600 dark:from-blue-400 dark:to-teal-400 font-semibold mb-6">
+              Junior Backend Developer (Python / C# / PostgreSQL)
+            </p>
+
+            <p class="text-slate-600 dark:text-slate-400 text-base sm:text-lg leading-relaxed max-w-2xl mb-8">
+              Проектирую надёжную серверную логику, REST API и структурированные реляционные базы данных. Стремлюсь писать чистый, поддерживаемый код и эффективно использовать современные ИИ-инструменты в разработке.
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-3.5">
+              <a href="#projects" class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-blue-600 to-teal-600 hover:from-blue-500 hover:to-teal-500 text-white font-semibold text-sm sm:text-base shadow-lg shadow-blue-600/20 hover:shadow-xl hover:shadow-blue-600/30 hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center gap-2 transition-all duration-200">
+                <span>Смотреть проекты</span>
+                <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+              </a>
+              <a href="#contacts" class="px-6 py-3.5 rounded-xl bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700/80 font-semibold text-sm sm:text-base hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 flex items-center justify-center gap-2 transition-all duration-200">
+                <i data-lucide="send" class="w-4 h-4 text-teal-600 dark:text-teal-400"></i>
+                <span>Связаться</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Абстрактный геометрический блок кода -->
+          <div class="lg:col-span-5 min-w-0">
+            <div class="rounded-2xl bg-slate-900 dark:bg-slate-900/90 border border-slate-800 p-4 sm:p-6 shadow-2xl overflow-hidden hover:border-teal-500/40 transition-colors duration-300">
+              <div class="flex items-center justify-between pb-4 mb-4 border-b border-slate-800">
+                <div class="flex items-center gap-2">
+                  <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
+                  <span class="w-3 h-3 rounded-full bg-amber-500/80"></span>
+                  <span class="w-3 h-3 rounded-full bg-emerald-500/80"></span>
+                </div>
+                <span class="font-mono text-xs text-slate-400">developer_profile.json</span>
+              </div>
+              <pre class="font-mono text-xs sm:text-sm leading-relaxed text-slate-300 overflow-x-auto"><code>{
+  <span class="text-blue-400">"name"</span>: <span class="text-teal-300">"Тамирлан Каппасов"</span>,
+  <span class="text-blue-400">"role"</span>: <span class="text-teal-300">"Junior Backend Developer"</span>,
+  <span class="text-blue-400">"core_stack"</span>: [
+    <span class="text-teal-300">"Python / FastAPI"</span>,
+    <span class="text-teal-300">"C# / .NET"</span>,
+    <span class="text-teal-300">"PostgreSQL"</span>
+  ],
+  <span class="text-blue-400">"focus"</span>: <span class="text-teal-300">"REST API &amp; DB Architecture"</span>,
+  <span class="text-blue-400">"status"</span>: <span class="text-emerald-400">"Ready for Internship"</span>
+}</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Раздел «Обо мне» -->
+    <section id="about" class="py-20 bg-slate-100/80 dark:bg-graphite-900/60 border-y border-slate-200 dark:border-slate-800/70 transition-colors duration-300">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="max-w-3xl">
+          <span class="font-mono text-xs uppercase tracking-widest text-teal-600 dark:text-teal-400 block mb-2">01 // Профиль</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-6">Обо мне</h2>
+          <div class="space-y-4 text-slate-600 dark:text-slate-300 text-base sm:text-lg leading-relaxed">
+            <p>
+              Я студент IT-направления, целенаправленно развивающийся в сфере серверной разработки (Backend) и проектирования реляционных баз данных. Мне интересно создавать логику приложений, от которой зависит стабильность, скорость и безопасность работы всего сервиса.
+            </p>
+            <p>
+              В учебных проектах я активно применяю <span class="text-slate-900 dark:text-white font-medium">Python (FastAPI)</span> и <span class="text-slate-900 dark:text-white font-medium">C# (.NET)</span> для построения API и объектно-ориентированных модулей, а также <span class="text-slate-900 dark:text-white font-medium">PostgreSQL</span> для нормализации схем данных, написания аналитических представлений и оптимизации запросов.
+            </p>
+            <p>
+              Помимо классической разработки, я внедряю в свой рабочий процесс современные ИИ-инструменты — использую их для прототипирования, рефакторинга и генерации тестов, всегда проводя тщательное ручное ревью итогового кода.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Раздел «Навыки» -->
+    <section id="skills" class="py-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="mb-12">
+          <span class="font-mono text-xs uppercase tracking-widest text-teal-600 dark:text-teal-400 block mb-2">02 // Компетенции</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">Навыки и стек технологий</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Hard Skills -->
+          <div class="min-w-0 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 flex flex-col justify-between shadow-sm hover:shadow-lg hover:border-blue-500/40 dark:hover:border-blue-500/40 transition-all duration-300">
+            <div>
+              <div class="flex items-center gap-3 mb-5">
+                <div class="w-10 h-10 shrink-0 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-600 dark:text-blue-400">
+                  <i data-lucide="code-2" class="w-5 h-5"></i>
+                </div>
+                <h3 class="text-lg font-bold text-slate-900 dark:text-white">Hard Skills</h3>
+              </div>
+
+              <div class="space-y-4">
+                <div>
+                  <div class="flex justify-between gap-2 text-sm mb-1.5">
+                    <span class="font-medium text-slate-700 dark:text-slate-200 break-words">PostgreSQL (SQL, индексы, VIEW, транзакции)</span>
+                    <span class="font-mono text-xs text-teal-600 dark:text-teal-400 shrink-0">4/5</span>
+                  </div>
+                  <div class="w-full h-1.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                    <div class="h-full bg-gradient-to-r from-blue-500 to-teal-400 w-4/5 rounded-full"></div>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="flex justify-between gap-2 text-sm mb-1.5">
+                    <span class="font-medium text-slate-700 dark:text-slate-200 break-words">Python (FastAPI, Pydantic)</span>
+                    <span class="font-mono text-xs text-teal-600 dark:text-teal-400 shrink-0">4/5</span>
+                  </div>
+                  <div class="w-full h-1.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                    <div class="h-full bg-gradient-to-r from-blue-500 to-teal-400 w-4/5 rounded-full"></div>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="flex justify-between gap-2 text-sm mb-1.5">
+                    <span class="font-medium text-slate-700 dark:text-slate-200 break-words">C# (.NET, ООП, коллекции)</span>
+                    <span class="font-mono text-xs text-teal-600 dark:text-teal-400 shrink-0">4/5</span>
+                  </div>
+                  <div class="w-full h-1.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                    <div class="h-full bg-gradient-to-r from-blue-500 to-teal-400 w-4/5 rounded-full"></div>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="flex justify-between gap-2 text-sm mb-1.5">
+                    <span class="font-medium text-slate-700 dark:text-slate-200 break-words">Git и GitHub</span>
+                    <span class="font-mono text-xs text-teal-600 dark:text-teal-400 shrink-0">4/5</span>
+                  </div>
+                  <div class="w-full h-1.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                    <div class="h-full bg-gradient-to-r from-blue-500 to-teal-400 w-4/5 rounded-full"></div>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="flex justify-between gap-2 text-sm mb-1.5">
+                    <span class="font-medium text-slate-700 dark:text-slate-200 break-words">HTML, CSS, JavaScript (базовый)</span>
+                    <span class="font-mono text-xs text-blue-600 dark:text-blue-400 shrink-0">3/5</span>
+                  </div>
+                  <div class="w-full h-1.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                    <div class="h-full bg-gradient-to-r from-blue-500 to-teal-400 w-3/5 rounded-full"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Soft Skills -->
+          <div class="min-w-0 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 flex flex-col justify-between shadow-sm hover:shadow-lg hover:border-teal-500/40 dark:hover:border-teal-500/40 transition-all duration-300">
+            <div>
+              <div class="flex items-center gap-3 mb-5">
+                <div class="w-10 h-10 shrink-0 rounded-xl bg-teal-500/10 border border-teal-500/20 flex items-center justify-center text-teal-600 dark:text-teal-400">
+                  <i data-lucide="users" class="w-5 h-5"></i>
+                </div>
+                <h3 class="text-lg font-bold text-slate-900 dark:text-white">Soft Skills</h3>
+              </div>
+
+              <div class="space-y-4">
+                <div>
+                  <div class="flex justify-between gap-2 text-sm mb-1.5">
+                    <span class="font-medium text-slate-700 dark:text-slate-200 break-words">Работа в команде</span>
+                    <span class="font-mono text-xs text-teal-600 dark:text-teal-400 shrink-0">4/5</span>
+                  </div>
+                  <div class="w-full h-1.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                    <div class="h-full bg-gradient-to-r from-teal-500 to-emerald-400 w-4/5 rounded-full"></div>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="flex justify-between gap-2 text-sm mb-1.5">
+                    <span class="font-medium text-slate-700 dark:text-slate-200 break-words">Тайм-менеджмент и соблюдение дедлайнов</span>
+                    <span class="font-mono text-xs text-teal-600 dark:text-teal-400 shrink-0">4/5</span>
+                  </div>
+                  <div class="w-full h-1.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                    <div class="h-full bg-gradient-to-r from-teal-500 to-emerald-400 w-4/5 rounded-full"></div>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="flex justify-between gap-2 text-sm mb-1.5">
+                    <span class="font-medium text-slate-700 dark:text-slate-200 break-words">Английский язык (техническая документация)</span>
+                    <span class="font-mono text-xs text-blue-600 dark:text-blue-400 shrink-0">3/5</span>
+                  </div>
+                  <div class="w-full h-1.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                    <div class="h-full bg-gradient-to-r from-teal-500 to-emerald-400 w-3/5 rounded-full"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-8 pt-4 border-t border-slate-200 dark:border-slate-800/80 text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+              Умею декомпозировать задачи, аргументировать архитектурные решения и быстро разбираться в новой документации.
+            </div>
+          </div>
+
+          <!-- AI-грамотность -->
+          <div class="min-w-0 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 flex flex-col justify-between shadow-sm hover:shadow-lg hover:border-cyan-500/40 dark:hover:border-cyan-500/40 transition-all duration-300">
+            <div>
+              <div class="flex items-center gap-3 mb-5">
+                <div class="w-10 h-10 shrink-0 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-600 dark:text-cyan-400">
+                  <i data-lucide="sparkles" class="w-5 h-5"></i>
+                </div>
+                <h3 class="text-lg font-bold text-slate-900 dark:text-white">AI-грамотность</h3>
+              </div>
+
+              <div class="space-y-4">
+                <div>
+                  <div class="flex justify-between gap-2 text-sm mb-1.5">
+                    <span class="font-medium text-slate-700 dark:text-slate-200 break-words">Промпт-инжиниринг</span>
+                    <span class="font-mono text-xs text-cyan-600 dark:text-cyan-400 shrink-0">4/5</span>
+                  </div>
+                  <div class="w-full h-1.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                    <div class="h-full bg-gradient-to-r from-blue-400 to-cyan-400 w-4/5 rounded-full"></div>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="flex justify-between gap-2 text-sm mb-1.5">
+                    <span class="font-medium text-slate-700 dark:text-slate-200 break-words">Проверка и отладка кода, созданного ИИ</span>
+                    <span class="font-mono text-xs text-cyan-600 dark:text-cyan-400 shrink-0">4/5</span>
+                  </div>
+                  <div class="w-full h-1.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                    <div class="h-full bg-gradient-to-r from-blue-400 to-cyan-400 w-4/5 rounded-full"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-8 pt-4 border-t border-slate-200 dark:border-slate-800/80 text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+              Применяю LLM для ускорения рутинных задач, обязательно проверяя код на логические ошибки, безопасность и краевые случаи.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Раздел «Проекты» -->
+    <section id="projects" class="py-20 bg-slate-100/80 dark:bg-graphite-900/60 border-y border-slate-200 dark:border-slate-800/70 transition-colors duration-300">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="mb-12">
+          <span class="font-mono text-xs uppercase tracking-widest text-teal-600 dark:text-teal-400 block mb-2">03 // Портфолио</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">Учебные и пет-проекты</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Проект 1 -->
+          <article class="group min-w-0 rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 flex flex-col justify-between shadow-sm hover:-translate-y-1.5 hover:shadow-xl hover:shadow-blue-500/10 hover:border-blue-500/40 dark:hover:border-blue-500/40 transition-all duration-300">
+            <div>
+              <div class="w-11 h-11 rounded-xl bg-blue-600/10 dark:bg-blue-600/15 border border-blue-500/30 flex items-center justify-center text-blue-600 dark:text-blue-400 mb-5 group-hover:scale-105 group-hover:bg-blue-600 group-hover:text-white transition-all duration-300">
+                <i data-lucide="server" class="w-5 h-5"></i>
+              </div>
+              <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2.5 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                REST API учёта студентов
+              </h3>
+              <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
+                Бэкенд-сервис для управления списком студентов с полным набором CRUD-операций, строгой валидацией входных данных и сериализацией в JSON.
+              </p>
+              <ul class="space-y-2 mb-5 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+                <li class="flex items-start gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-teal-500 dark:bg-teal-400 mt-1.5 shrink-0"></span>
+                  <span>Строгая валидация входящих и исходящих моделей через схемы Pydantic.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-teal-500 dark:bg-teal-400 mt-1.5 shrink-0"></span>
+                  <span>Полный набор CRUD-эндпоинтов с обработкой HTTP-ошибок и статусов.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-teal-500 dark:bg-teal-400 mt-1.5 shrink-0"></span>
+                  <span>Асинхронная сериализация и сохранение состояния данных в JSON-файл.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <div class="flex flex-wrap gap-2 mb-6">
+                <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-teal-700 dark:text-teal-300 font-mono text-xs border border-slate-200 dark:border-slate-700/70">Python</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-teal-700 dark:text-teal-300 font-mono text-xs border border-slate-200 dark:border-slate-700/70">FastAPI</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-teal-700 dark:text-teal-300 font-mono text-xs border border-slate-200 dark:border-slate-700/70">Pydantic</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-teal-700 dark:text-teal-300 font-mono text-xs border border-slate-200 dark:border-slate-700/70">JSON</span>
+              </div>
+              <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-4 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-blue-600 dark:hover:bg-blue-600 text-slate-800 dark:text-white hover:text-white font-medium text-sm border border-slate-200 dark:border-slate-700 hover:border-blue-600 flex items-center justify-center gap-2 transition-all duration-200">
+                <i data-lucide="github" class="w-4 h-4"></i>
+                GitHub
+              </a>
+            </div>
+          </article>
+
+          <!-- Проект 2 -->
+          <article class="group min-w-0 rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 flex flex-col justify-between shadow-sm hover:-translate-y-1.5 hover:shadow-xl hover:shadow-teal-500/10 hover:border-teal-500/40 dark:hover:border-teal-500/40 transition-all duration-300">
+            <div>
+              <div class="w-11 h-11 rounded-xl bg-teal-600/10 dark:bg-teal-600/15 border border-teal-500/30 flex items-center justify-center text-teal-600 dark:text-teal-400 mb-5 group-hover:scale-105 group-hover:bg-teal-600 group-hover:text-white transition-all duration-300">
+                <i data-lucide="database" class="w-5 h-5"></i>
+              </div>
+              <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2.5 group-hover:text-teal-600 dark:group-hover:text-teal-400 transition-colors">
+                База данных игровой вселенной
+              </h3>
+              <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
+                Проектирование реляционной схемы БД для сеточной игры: настройка ограничений целостности, индексов, транзакций и аналитических представлений (VIEW).
+              </p>
+              <ul class="space-y-2 mb-5 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+                <li class="flex items-start gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-teal-500 dark:bg-teal-400 mt-1.5 shrink-0"></span>
+                  <span>Нормализованная реляционная схема с внешними ключами и CHECK-ограничениями.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-teal-500 dark:bg-teal-400 mt-1.5 shrink-0"></span>
+                  <span>Аналитические представления (VIEW) и B-Tree индексы для ускорения выборок.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-teal-500 dark:bg-teal-400 mt-1.5 shrink-0"></span>
+                  <span>Управление транзакциями с использованием точек сохранения (SAVEPOINT) и ролей доступа.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <div class="flex flex-wrap gap-2 mb-6">
+                <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-teal-700 dark:text-teal-300 font-mono text-xs border border-slate-200 dark:border-slate-700/70">PostgreSQL</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-teal-700 dark:text-teal-300 font-mono text-xs border border-slate-200 dark:border-slate-700/70">SQL</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-teal-700 dark:text-teal-300 font-mono text-xs border border-slate-200 dark:border-slate-700/70">VIEW</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-teal-700 dark:text-teal-300 font-mono text-xs border border-slate-200 dark:border-slate-700/70">Indexes</span>
+              </div>
+              <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-4 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-teal-600 dark:hover:bg-teal-600 text-slate-800 dark:text-white hover:text-white font-medium text-sm border border-slate-200 dark:border-slate-700 hover:border-teal-600 flex items-center justify-center gap-2 transition-all duration-200">
+                <i data-lucide="github" class="w-4 h-4"></i>
+                GitHub
+              </a>
+            </div>
+          </article>
+
+          <!-- Проект 3 -->
+          <article class="group min-w-0 rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 flex flex-col justify-between shadow-sm hover:-translate-y-1.5 hover:shadow-xl hover:shadow-cyan-500/10 hover:border-cyan-500/40 dark:hover:border-cyan-500/40 transition-all duration-300">
+            <div>
+              <div class="w-11 h-11 rounded-xl bg-cyan-600/10 dark:bg-cyan-600/15 border border-cyan-500/30 flex items-center justify-center text-cyan-600 dark:text-cyan-400 mb-5 group-hover:scale-105 group-hover:bg-cyan-600 group-hover:text-white transition-all duration-300">
+                <i data-lucide="box" class="w-5 h-5"></i>
+              </div>
+              <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2.5 group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors">
+                Учебные приложения на C#
+              </h3>
+              <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
+                Набор консольных и объектно-ориентированных приложений на платформе .NET с применением интерфейсов, наследования, обобщений и стандартных коллекций.
+              </p>
+              <ul class="space-y-2 mb-5 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+                <li class="flex items-start gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-teal-500 dark:bg-teal-400 mt-1.5 shrink-0"></span>
+                  <span>Проектирование иерархии классов с применением наследования, интерфейсов и полиморфизма.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-teal-500 dark:bg-teal-400 mt-1.5 shrink-0"></span>
+                  <span>Эффективная работа с обобщёнными коллекциями (List, Dictionary, Queue, Stack).</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-teal-500 dark:bg-teal-400 mt-1.5 shrink-0"></span>
+                  <span>Структурированная обработка исключений и консольный пользовательский интерфейс.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <div class="flex flex-wrap gap-2 mb-6">
+                <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-teal-700 dark:text-teal-300 font-mono text-xs border border-slate-200 dark:border-slate-700/70">C#</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-teal-700 dark:text-teal-300 font-mono text-xs border border-slate-200 dark:border-slate-700/70">.NET</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-teal-700 dark:text-teal-300 font-mono text-xs border border-slate-200 dark:border-slate-700/70">ООП</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-teal-700 dark:text-teal-300 font-mono text-xs border border-slate-200 dark:border-slate-700/70">Collections</span>
+              </div>
+              <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-4 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-cyan-600 dark:hover:bg-cyan-600 text-slate-800 dark:text-white hover:text-white font-medium text-sm border border-slate-200 dark:border-slate-700 hover:border-cyan-600 flex items-center justify-center gap-2 transition-all duration-200">
+                <i data-lucide="github" class="w-4 h-4"></i>
+                GitHub
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Раздел «Контакты» -->
+    <section id="contacts" class="py-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+          <div class="lg:col-span-5 min-w-0">
+            <span class="font-mono text-xs uppercase tracking-widest text-teal-600 dark:text-teal-400 block mb-2">04 // Связь</span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-4">Контакты</h2>
+            <p class="text-slate-600 dark:text-slate-400 text-base leading-relaxed mb-8">
+              Буду рад предложениям о стажировке, участии в командных проектах или обратной связи от разработчиков и рекрутеров.
+            </p>
+
+            <div class="space-y-4">
+              <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="group flex items-center gap-4 p-4 rounded-xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 hover:border-teal-500/50 dark:hover:border-teal-500/40 hover:-translate-y-0.5 hover:shadow-md transition-all duration-200">
+                <div class="w-10 h-10 shrink-0 rounded-lg bg-slate-100 dark:bg-slate-800 group-hover:bg-teal-500/10 flex items-center justify-center text-teal-600 dark:text-teal-400 transition-colors">
+                  <i data-lucide="github" class="w-5 h-5"></i>
+                </div>
+                <div class="min-w-0">
+                  <div class="text-xs text-slate-500 font-mono">GitHub</div>
+                  <div class="text-sm font-medium text-slate-800 dark:text-slate-200 truncate">github.com/tamirlan-dev</div>
+                </div>
+              </a>
+
+              <a href="https://t.me" target="_blank" rel="noopener noreferrer" class="group flex items-center gap-4 p-4 rounded-xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 hover:border-blue-500/50 dark:hover:border-teal-500/40 hover:-translate-y-0.5 hover:shadow-md transition-all duration-200">
+                <div class="w-10 h-10 shrink-0 rounded-lg bg-slate-100 dark:bg-slate-800 group-hover:bg-blue-500/10 flex items-center justify-center text-blue-600 dark:text-blue-400 transition-colors">
+                  <i data-lucide="send" class="w-5 h-5"></i>
+                </div>
+                <div class="min-w-0">
+                  <div class="text-xs text-slate-500 font-mono">Telegram</div>
+                  <div class="text-sm font-medium text-slate-800 dark:text-slate-200 truncate">@tamirlan_backend</div>
+                </div>
+              </a>
+
+              <!-- Кнопка-карточка Email с копированием в буфер обмена -->
+              <button id="copyEmailBtn" type="button" data-email="tamirlan.dev@example.com" class="w-full text-left group flex items-center justify-between gap-3 p-4 rounded-xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/50 dark:hover:border-teal-500/40 hover:-translate-y-0.5 hover:shadow-md transition-all duration-200 cursor-pointer">
+                <div class="flex items-center gap-4 min-w-0">
+                  <div class="w-10 h-10 shrink-0 rounded-lg bg-slate-100 dark:bg-slate-800 group-hover:bg-cyan-500/10 flex items-center justify-center text-cyan-600 dark:text-cyan-400 transition-colors">
+                    <i data-lucide="mail" class="w-5 h-5"></i>
+                  </div>
+                  <div class="min-w-0">
+                    <div class="text-xs text-slate-500 font-mono">Email (нажмите, чтобы скопировать)</div>
+                    <div class="text-sm font-medium text-slate-800 dark:text-slate-200 truncate">tamirlan.dev@example.com</div>
+                  </div>
+                </div>
+                <div class="shrink-0 p-2 rounded-lg text-slate-400 group-hover:text-teal-600 dark:group-hover:text-teal-400 transition-colors">
+                  <i id="copyEmailIcon" data-lucide="copy" class="w-4 h-4"></i>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Форма обратной связи -->
+          <div class="lg:col-span-7 min-w-0">
+            <form id="contactForm" class="rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 p-5 sm:p-8 space-y-5 shadow-sm transition-colors duration-300">
+              <div>
+                <label for="name" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Ваше имя</label>
+                <input type="text" id="name" required placeholder="Например, Алия" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-graphite-950 border border-slate-300 dark:border-slate-800 text-slate-900 dark:text-slate-200 placeholder-slate-400 dark:placeholder-slate-600 focus:outline-none focus:border-teal-500 transition-colors" />
+              </div>
+
+              <div>
+                <label for="email" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Email для ответа</label>
+                <input type="email" id="email" required placeholder="hr@company.kz" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-graphite-950 border border-slate-300 dark:border-slate-800 text-slate-900 dark:text-slate-200 placeholder-slate-400 dark:placeholder-slate-600 focus:outline-none focus:border-teal-500 transition-colors" />
+              </div>
+
+              <div>
+                <label for="message" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Сообщение</label>
+                <textarea id="message" rows="4" required placeholder="Расскажите о стажировке или задайте вопрос..." class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-graphite-950 border border-slate-300 dark:border-slate-800 text-slate-900 dark:text-slate-200 placeholder-slate-400 dark:placeholder-slate-600 focus:outline-none focus:border-teal-500 transition-colors resize-none"></textarea>
+              </div>
+
+              <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-blue-600 to-teal-600 hover:from-blue-500 hover:to-teal-500 text-white font-semibold text-sm sm:text-base shadow-lg shadow-teal-600/15 hover:shadow-xl hover:shadow-teal-600/25 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200">
+                Отправить сообщение
+              </button>
+
+              <!-- Уведомление об отправке -->
+              <div id="formStatus" class="hidden p-4 rounded-xl bg-teal-500/10 border border-teal-500/30 text-teal-700 dark:text-teal-300 text-sm text-center">
+                Спасибо! Ваше сообщение успешно отправлено (демо-режим).
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Всплывающее уведомление о копировании Email -->
+  <div id="copyToast" role="status" aria-live="polite" class="fixed bottom-6 right-6 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
+    <div class="flex items-center gap-2.5 px-4 py-3 rounded-xl bg-slate-900 dark:bg-slate-800 text-white border border-teal-500/40 shadow-xl shadow-slate-950/30 text-sm font-medium">
+      <i data-lucide="check-circle-2" class="w-4 h-4 text-teal-400 shrink-0"></i>
+      <span>Скопировано</span>
+    </div>
+  </div>
+
+  <!-- Подвал -->
+  <footer class="py-8 border-t border-slate-200 dark:border-slate-800/80 text-center text-xs sm:text-sm text-slate-500 transition-colors duration-300">
+    <div class="max-w-6xl mx-auto px-4">
+      © 2026 Тамирлан Каппасов. Создано с помощью ИИ-инструментов в рамках учебного проекта.
+    </div>
+  </footer>
+
+  <script>
+    // Безопасная инициализация иконок Lucide с резервной загрузкой
+    function initLucideIcons() {
+      if (typeof lucide !== 'undefined' && typeof lucide.createIcons === 'function') {
+        lucide.createIcons();
+        return;
+      }
+
+      const fallbackScript = document.createElement('script');
+      fallbackScript.src = 'https://cdn.jsdelivr.net/npm/lucide@latest/dist/umd/lucide.min.js';
+      fallbackScript.onload = () => {
+        if (typeof lucide !== 'undefined' && typeof lucide.createIcons === 'function') {
+          lucide.createIcons();
+        }
+      };
+      fallbackScript.onerror = () => {
+        console.warn('Не удалось загрузить библиотеку иконок Lucide.');
+      };
+      document.head.appendChild(fallbackScript);
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initLucideIcons);
+    } else {
+      initLucideIcons();
+    }
+
+    // Переключение светлой и тёмной темы с сохранением выбора пользователя
+    const themeToggleBtn = document.getElementById('themeToggleBtn');
+    themeToggleBtn.addEventListener('click', () => {
+      const htmlEl = document.documentElement;
+      const isDark = htmlEl.classList.toggle('dark');
+      localStorage.setItem('portfolio_theme', isDark ? 'dark' : 'light');
+    });
+
+    // Копирование Email в буфер обмена и показ уведомления «Скопировано»
+    const copyEmailBtn = document.getElementById('copyEmailBtn');
+    const copyToast = document.getElementById('copyToast');
+    let toastTimeout = null;
+
+    function showCopyToast() {
+      copyToast.classList.remove('opacity-0', 'translate-y-3');
+      copyToast.classList.add('opacity-100', 'translate-y-0');
+
+      if (toastTimeout) {
+        clearTimeout(toastTimeout);
+      }
+      toastTimeout = setTimeout(() => {
+        copyToast.classList.add('opacity-0', 'translate-y-3');
+        copyToast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2500);
+    }
+
+    copyEmailBtn.addEventListener('click', () => {
+      const emailText = copyEmailBtn.getAttribute('data-email');
+      const tempInput = document.createElement('textarea');
+      tempInput.value = emailText;
+      tempInput.style.position = 'fixed';
+      tempInput.style.opacity = '0';
+      document.body.appendChild(tempInput);
+      tempInput.select();
+
+      try {
+        document.execCommand('copy');
+        showCopyToast();
+      } catch (err) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(emailText).then(showCopyToast);
+        }
+      } finally {
+        document.body.removeChild(tempInput);
+      }
+    });
+
+    // Логика мобильного меню (бургер)
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuIconOpen = document.getElementById('menuIconOpen');
+    const menuIconClose = document.getElementById('menuIconClose');
+    const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+    let isMenuOpen = false;
+
+    function toggleMobileMenu(forceState) {
+      isMenuOpen = typeof forceState === 'boolean' ? forceState : !isMenuOpen;
+      mobileMenuBtn.setAttribute('aria-expanded', String(isMenuOpen));
+
+      if (isMenuOpen) {
+        mobileMenu.classList.remove('max-h-0', 'opacity-0');
+        mobileMenu.classList.add('max-h-80', 'opacity-100');
+        menuIconOpen.classList.add('hidden');
+        menuIconClose.classList.remove('hidden');
+      } else {
+        mobileMenu.classList.add('max-h-0', 'opacity-0');
+        mobileMenu.classList.remove('max-h-80', 'opacity-100');
+        menuIconOpen.classList.remove('hidden');
+        menuIconClose.classList.add('hidden');
+      }
+    }
+
+    mobileMenuBtn.addEventListener('click', () => toggleMobileMenu());
+
+    mobileNavLinks.forEach((link) => {
+      link.addEventListener('click', () => toggleMobileMenu(false));
+    });
+
+    // Обработка отправки демо-формы
+    const contactForm = document.getElementById('contactForm');
+    const formStatus = document.getElementById('formStatus');
+
+    contactForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      formStatus.classList.remove('hidden');
+      contactForm.reset();
+      setTimeout(() => {
+        formStatus.classList.add('hidden');
+      }, 4000);
+    });
+  </script>
+</body>
+</html>
