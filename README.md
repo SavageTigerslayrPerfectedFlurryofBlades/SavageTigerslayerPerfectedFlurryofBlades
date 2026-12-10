@@ -6,8 +6,6 @@
 
 Открыть сайт-портфолио: (https://savagetigerslayrperfectedflurryofblades.github.io/SavageTigerslayerPerfectedFlurryofBlades/)
 
-(Замените <ваш-логин> на ваш реальный логин на GitHub)
-
 О проекте
 
 Сайт предназначен для презентации профессиональных компетенций, стека технологий и учебных проектов при поиске стажировки или позиции Junior Backend Developer (Python / C# / PostgreSQL).
