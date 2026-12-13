@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self';" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Тамирлан Каппасов — Junior Backend Developer</title>
   <!-- Подключение Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -10,8 +12,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <!-- Иконки Lucide -->
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Иконки Lucide (зафиксированная версия 0.469.0) -->
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
   <script>
     // Инициализация темы до рендера страницы, чтобы избежать мерцания
     (function () {
@@ -101,7 +103,6 @@
   <main>
     <!-- 1. Главный экран (Hero) -->
     <section id="hero" class="relative pt-28 pb-20 sm:pt-36 sm:pb-28 overflow-hidden">
-      <!-- Декоративная фоновая сетка и свечение -->
       <div class="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-blue-200/40 via-slate-50 to-slate-50 dark:from-blue-900/20 dark:via-graphite-950 dark:to-graphite-950 transition-colors duration-300"></div>
       <div class="max-w-6xl mx-auto px-4 sm:px-6">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
@@ -534,7 +535,7 @@
             </div>
           </div>
 
-          <!-- Форма обратной связи -->
+          <!-- Форма обратной связи с согласием на обработку ПДн -->
           <div class="lg:col-span-7 min-w-0">
             <form id="contactForm" class="rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 p-5 sm:p-8 space-y-5 shadow-sm transition-colors duration-300">
               <div>
@@ -552,6 +553,17 @@
                 <textarea id="message" rows="4" required placeholder="Расскажите о стажировке или задайте вопрос..." class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-graphite-950 border border-slate-300 dark:border-slate-800 text-slate-900 dark:text-slate-200 placeholder-slate-400 dark:placeholder-slate-600 focus:outline-none focus:border-teal-500 transition-colors resize-none"></textarea>
               </div>
 
+              <!-- Чекбокс согласия на обработку персональных данных -->
+              <div class="flex items-start gap-3 pt-1">
+                <input type="checkbox" id="privacyConsent" required class="mt-1 w-4 h-4 rounded border-slate-300 dark:border-slate-700 text-teal-600 focus:ring-teal-500 bg-slate-50 dark:bg-graphite-950 cursor-pointer shrink-0" />
+                <label for="privacyConsent" class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-snug cursor-pointer">
+                  Я согласен(а) на обработку персональных данных (имени и email) исключительно для получения ответа на обращение в соответствии с
+                  <button type="button" id="openPrivacyModalBtn" class="text-teal-600 dark:text-teal-400 underline hover:text-teal-500 font-medium">
+                    Политикой конфиденциальности
+                  </button>.
+                </label>
+              </div>
+
               <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-blue-600 to-teal-600 hover:from-blue-500 hover:to-teal-500 text-white font-semibold text-sm sm:text-base shadow-lg shadow-teal-600/15 hover:shadow-xl hover:shadow-teal-600/25 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200">
                 Отправить сообщение
               </button>
@@ -567,6 +579,28 @@
     </section>
   </main>
 
+  <!-- Модальное окно Политики конфиденциальности -->
+  <div id="privacyModal" role="dialog" aria-modal="true" aria-labelledby="privacyModalTitle" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm">
+    <div class="max-w-lg w-full rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-2xl">
+      <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-200 dark:border-slate-800">
+        <h3 id="privacyModalTitle" class="text-lg font-bold text-slate-900 dark:text-white">Политика конфиденциальности</h3>
+        <button type="button" id="closePrivacyModalBtn" aria-label="Закрыть окно" class="p-1.5 rounded-lg text-slate-500 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="space-y-3 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+        <p><strong>1. Минимальный объём данных:</strong> Сайт-портфолио запрашивает только имя, адрес электронной почты и текст сообщения, необходимые для обратной связи.</p>
+        <p><strong>2. Цель и срок хранения:</strong> Данные используются исключительно для ответа на ваше сообщение, не передаются третьим лицам и хранятся не более 30 дней с момента завершения переписки.</p>
+        <p><strong>3. Отзыв согласия:</strong> Вы можете в любой момент потребовать удаления ваших контактных данных, написав на адрес <code>tamirlan.dev@example.com</code>.</p>
+      </div>
+      <div class="mt-6 flex justify-end">
+        <button type="button" id="acceptPrivacyModalBtn" class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-sm font-medium transition-colors">
+          Понятно
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- Всплывающее уведомление о копировании Email -->
   <div id="copyToast" role="status" aria-live="polite" class="fixed bottom-6 right-6 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
     <div class="flex items-center gap-2.5 px-4 py-3 rounded-xl bg-slate-900 dark:bg-slate-800 text-white border border-teal-500/40 shadow-xl shadow-slate-950/30 text-sm font-medium">
@@ -577,8 +611,11 @@
 
   <!-- Подвал -->
   <footer class="py-8 border-t border-slate-200 dark:border-slate-800/80 text-center text-xs sm:text-sm text-slate-500 transition-colors duration-300">
-    <div class="max-w-6xl mx-auto px-4">
-      © 2026 Тамирлан Каппасов. Создано с помощью ИИ-инструментов в рамках учебного проекта.
+    <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4">
+      <span>© 2026 Тамирлан Каппасов. Создано в рамках учебного проекта.</span>
+      <button type="button" id="footerPrivacyBtn" class="text-teal-600 dark:text-teal-400 hover:underline">
+        Политика конфиденциальности
+      </button>
     </div>
   </footer>
 
@@ -591,14 +628,11 @@
       }
 
       const fallbackScript = document.createElement('script');
-      fallbackScript.src = 'https://cdn.jsdelivr.net/npm/lucide@latest/dist/umd/lucide.min.js';
+      fallbackScript.src = 'https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js';
       fallbackScript.onload = () => {
         if (typeof lucide !== 'undefined' && typeof lucide.createIcons === 'function') {
           lucide.createIcons();
         }
-      };
-      fallbackScript.onerror = () => {
-        console.warn('Не удалось загрузить библиотеку иконок Lucide.');
       };
       document.head.appendChild(fallbackScript);
     }
@@ -615,6 +649,31 @@
       const htmlEl = document.documentElement;
       const isDark = htmlEl.classList.toggle('dark');
       localStorage.setItem('portfolio_theme', isDark ? 'dark' : 'light');
+    });
+
+    // Модальное окно Политики конфиденциальности
+    const privacyModal = document.getElementById('privacyModal');
+    const openPrivacyModalBtn = document.getElementById('openPrivacyModalBtn');
+    const footerPrivacyBtn = document.getElementById('footerPrivacyBtn');
+    const closePrivacyModalBtn = document.getElementById('closePrivacyModalBtn');
+    const acceptPrivacyModalBtn = document.getElementById('acceptPrivacyModalBtn');
+
+    function openPrivacyModal() {
+      privacyModal.classList.remove('hidden');
+      privacyModal.classList.add('flex');
+    }
+
+    function closePrivacyModal() {
+      privacyModal.classList.add('hidden');
+      privacyModal.classList.remove('flex');
+    }
+
+    openPrivacyModalBtn.addEventListener('click', openPrivacyModal);
+    footerPrivacyBtn.addEventListener('click', openPrivacyModal);
+    closePrivacyModalBtn.addEventListener('click', closePrivacyModal);
+    acceptPrivacyModalBtn.addEventListener('click', closePrivacyModal);
+    privacyModal.addEventListener('click', (e) => {
+      if (e.target === privacyModal) closePrivacyModal();
     });
 
     // Копирование Email в буфер обмена и показ уведомления «Скопировано»
