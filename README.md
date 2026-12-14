@@ -19,6 +19,6 @@ Frontend: HTML5, CSS3, Tailwind CSS
 ​База данных игровой вселенной (PostgreSQL) — реляционная схема БД с ограничениями целостности, индексами, транзакциями и аналитическими представлениями (VIEW).
 
 ​📫 Контакты
-​GitHub: @SavageTigerslayrPerfectedFlurryofBlades
+ ​GitHub: @SavageTigerslayrPerfectedFlurryofBlades
 ​Telegram: @Ikuzo_Kora
 ​Email: engineeratp0@gmail.com
