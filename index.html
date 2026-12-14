@@ -619,6 +619,11 @@
     </div>
   </footer>
 
+    <!-- Кнопка «Наверх» -->
+   <button id="backToTopBtn" type="button" aria-label="Наверх" class="fixed bottom-6 left-6 z-40 hidden p-3 rounded-xl bg-teal-600 hover:bg-teal-500 text-white shadow-lg transition-all duration-200">
+     <i data-lucide="arrow-up" class="w-5 h-5"></i>
+   </button>
+  
   <script>
     // Безопасная инициализация иконок Lucide с резервной загрузкой
     function initLucideIcons() {
@@ -759,6 +764,20 @@
         formStatus.classList.add('hidden');
       }, 4000);
     });
+  
+   // Логика кнопки «Наверх»
+   const backToTopBtn = document.getElementById('backToTopBtn');
+   window.addEventListener('scroll', () => {
+     if (window.scrollY > 300) {
+       backToTopBtn.classList.remove('hidden');
+     } else {
+       backToTopBtn.classList.add('hidden');
+     }
+   });
+   backToTopBtn.addEventListener('click', () => {
+     window.scrollTo({ top: 0, behavior: 'smooth' });
+   });
+
   </script>
 </body>
 </html>
