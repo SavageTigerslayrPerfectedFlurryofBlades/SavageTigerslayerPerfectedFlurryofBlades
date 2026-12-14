@@ -18,6 +18,8 @@ Frontend: HTML5, CSS3, Tailwind CSS
 ​REST API учёта студентов (FastAPI) — бэкенд-сервис с CRUD-операциями, строгой валидацией моделей через Pydantic и сериализацией в JSON.
 ​База данных игровой вселенной (PostgreSQL) — реляционная схема БД с ограничениями целостности, индексами, транзакциями и аналитическими представлениями (VIEW).
 
+Сайт: https://savagetigerslayrperfectedflurryofblades.github.io/SavageTigerslayerPerfectedFlurryofBlades/
+
 ​📫 Контакты
 ​GitHub: @SavageTigerslayrPerfectedFlurryofBlades
 ​Telegram: @Ikuzo_Kora
